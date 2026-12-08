@@ -41,9 +41,9 @@ nav a{color:var(--muted);text-decoration:none}
 nav a:hover{color:var(--text)}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:transparent}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;padding:64px 0 36px;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:26px 0 22px;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
 .eyebrow{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:30px;padding:7px 16px;color:var(--accent)}
-h1{margin:0;font-size:clamp(38px,7vw,74px);line-height:1.03;letter-spacing:-.04em;max-width:900px}
+h1{margin:0;font-size:clamp(34px,4.4vw,52px);line-height:1.08;letter-spacing:-.035em;max-width:1100px}
 h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.025em;margin:0 0 6px;line-height:1.15}
 h3{font-size:17px;margin:0 0 12px}
 .sub{margin:0;font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:600px}
@@ -164,8 +164,53 @@ footer{margin-top:72px;padding:28px 0 40px;border-top:1px solid var(--line);text
 @keyframes cw{to{transform:rotate(360deg)}}
 @keyframes ccw{to{transform:rotate(-360deg)}}
 @keyframes pulse{to{transform:scale(1.5);opacity:0}}
-@media (max-width:860px){.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 12}nav a{display:none}.hero{padding-top:40px}.card{padding:18px}.tabs button{padding:0 8px;font-size:14px}.tabs button svg{display:none}.window-body{padding:10px}.card.meter{padding:8px 14px;gap:10px;flex-wrap:nowrap}.meter>.muted:first-child{font-size:12px;line-height:1.3}.meter b{font-size:24px}}
+@media (max-width:860px){.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 12}nav a{display:none}.hero{padding-top:20px;gap:10px}.kbd{display:none}.card{padding:18px}.tabs button{padding:0 8px;font-size:14px}.tabs button svg{display:none}.window-body{padding:10px}.card.meter{padding:8px 14px;gap:10px;flex-wrap:nowrap}.meter>.muted:first-child{font-size:12px;line-height:1.3}.meter b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+#sample .ring{width:164px;height:164px}
+.kbd{font-size:12px;color:var(--muted)}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,var(--accent) 20%,transparent);font-weight:700;margin-bottom:12px}
+.tile{display:flex;flex-direction:column;gap:4px}
+.tile h3{margin:14px 0 0}.tile p{margin:0}
+#mini-radar .radar{max-width:260px}
+.weights{margin:8px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.weights li{padding:5px 0;border-top:1px solid var(--line)}.weights b{color:var(--text)}
+.mini-md{flex:1;margin:0;padding:16px;border-radius:12px;background:var(--panel2);font:13px/1.7 ui-monospace,Menlo,monospace;color:var(--muted);white-space:pre-wrap}
+.mini-orbit{position:relative;height:110px}
+.mini-orbit b{position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:24px}
+.mini-orbit i{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;border:1px dashed color-mix(in srgb,var(--muted) 55%,transparent);border-radius:50%;animation:cw 12s linear infinite}
+.mini-orbit i::after{content:"";position:absolute;top:-5px;left:43px;width:10px;height:10px;border-radius:5px;background:var(--accent2)}
+.mini-orbit i:nth-child(2){width:72px;height:72px;margin:-36px;animation-duration:8s}.mini-orbit i:nth-child(2)::after{left:31px;background:var(--warn)}
+.mini-orbit i:nth-child(3){width:52px;height:52px;margin:-26px;border:0}.mini-orbit i:nth-child(3)::after{display:none}
+.mini-card{height:110px;border-radius:12px;background:var(--panel2);padding:16px 16px 16px 90px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.mini-card b{position:absolute;left:18px;top:30px;font-size:40px}
+.mini-card span{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.mini-card span:nth-of-type(2){width:70%}.mini-card span:nth-of-type(3){width:45%}
+.mini-line{height:110px;width:100%}
+.mini-line polyline{fill:none;stroke:var(--accent2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cta{text-align:center}
+dialog{width:min(480px,92vw);margin-top:12vh;padding:10px;border:1px solid var(--accent);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+#pal-q{width:100%;min-height:44px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:0 14px;margin-bottom:6px}
+#pal-list button{display:block;width:100%;min-height:40px;text-align:left;background:transparent;border:0;border-radius:8px;padding:0 12px}
+#pal-list button.on,#pal-list button:hover{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+textarea{width:100%;min-height:320px;resize:vertical;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font:13px/1.6 ui-monospace,Menlo,monospace}
+.field{display:block;font-size:14px;margin-bottom:12px}
+.field input[type=text]{display:block;width:100%;margin-top:4px;flex:none}
+.badge{display:inline-flex;font:600 12px/22px Verdana,sans-serif;border-radius:4px;overflow:hidden;color:#fff}
+.badge span{padding:0 8px;background:#555}.badge b{padding:0 8px;background:#6c5cff}
+.spark{width:100%;height:90px}
+.spark polyline{fill:none;stroke:var(--accent2);stroke-width:2.5}.spark circle{fill:var(--accent2)}
+#print{display:none}
+@media print{
+  body{background:#fff!important;color:#111!important;font-size:12px}
+  body>*:not(#print){display:none!important}
+  #print{display:block;padding:0 4mm}
+  #print h1{font-size:24px;margin:0 0 4px}#print h2{font-size:15px;margin:16px 0 6px}
+  #print td,#print th{border-top:1px solid #bbb;padding:5px 6px}
+  #print li{margin-bottom:4px;break-inside:avoid}
+  @page{margin:14mm}
+}
 </style>
 </head>
 <body>
@@ -193,6 +238,7 @@ footer{margin-top:72px;padding:28px 0 40px;border-top:1px solid var(--line);text
       <a href="#faq">FAQ</a>
       <a href="https://github.com/eknathareddypuli/github-profile-analyzer" target="_blank" rel="noopener">Source code</a>
       <a class="icon-btn" href="https://github.com/eknathareddypuli/github-profile-analyzer" target="_blank" rel="noopener" aria-label="Star this project on GitHub" title="Star on GitHub" style="display:inline-flex"><svg class="i"><use href="#i-star"/></svg></a>
+      <button class="icon-btn kbd" id="palette-btn" type="button" aria-label="Open quick actions (Control or Command K)" title="Ctrl / ⌘ K">⌘K</button>
       <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark"><svg class="i"><use href="#i-sun"/></svg></button>
     </nav>
   </header>
@@ -206,6 +252,7 @@ footer{margin-top:72px;padding:28px 0 40px;border-top:1px solid var(--line);text
         <label>@<span class="sr">GitHub username</span><input id="user" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="your-username"></label>
         <button class="btn" id="go" type="submit">Score my profile</button>
       </form>
+      <div class="small muted" id="quota" aria-live="polite" hidden></div>
       <div class="try">Try:
         <button class="chip" type="button" data-try="torvalds">torvalds</button>
         <button class="chip" type="button" data-try="sindresorhus">sindresorhus</button>
@@ -229,24 +276,62 @@ footer{margin-top:72px;padding:28px 0 40px;border-top:1px solid var(--line);text
       </section>
     </div>
 
+    <section class="block reveal promo">
+      <h2>Three steps</h2>
+      <div class="grid">
+        <div class="card c4"><span class="num">1</span><h3>Enter a username</h3><p class="muted">Any public GitHub profile. No account needed.</p></div>
+        <div class="card c4"><span class="num">2</span><h3>See your score</h3><p class="muted">Five areas, each with the reason behind the points.</p></div>
+        <div class="card c4"><span class="num">3</span><h3>Fix and check again</h3><p class="muted">Work down the list, refresh, and watch the score move.</p></div>
+      </div>
+    </section>
+
     <section class="block reveal" id="how">
       <h2>How scoring works</h2>
-      <p class="muted">Five areas add up to 100. It reads public profile and repository data only, so it is a guide to presentation, not a measure of skill.</p>
+      <p class="muted">Transparent rules, public data only. It is a guide to presentation, not a measure of skill. Scoring version 2.</p>
       <div class="grid">
-        <div class="card c4"><h3>Profile · 20</h3><p class="muted">Name, bio, location, website, email, X handle and company.</p></div>
-        <div class="card c4"><h3>Reach · 25</h3><p class="muted">Stars and forks on your own repositories, and followers.</p></div>
-        <div class="card c4"><h3>Activity · 20</h3><p class="muted">Public repositories, how many were pushed in 90 days, and gists.</p></div>
-        <div class="card c6"><h3>Repository quality · 20</h3><p class="muted">Share of your repositories with a description and topics, and how many are original.</p></div>
-        <div class="card c6"><h3>Community · 15</h3><p class="muted">Followers and public forks of other projects. Following people earns nothing.</p></div>
+        <div class="card c6 tile"><div id="mini-radar" aria-hidden="true"></div>
+          <ul class="weights">
+            <li><b>Profile · 20</b> name, bio, location, website, email, X, company</li>
+            <li><b>Reach · 25</b> stars and forks on own repos, followers</li>
+            <li><b>Activity · 20</b> public repos, pushes in 90 days, gists</li>
+            <li><b>Quality · 20</b> descriptions, topics, original repos</li>
+            <li><b>Community · 15</b> followers, forks of other projects</li>
+          </ul></div>
+        <div class="card c6 tile"><pre class="mini-md" aria-hidden="true"># Hi, I'm Asha
+Platform engineer
+
+## Tech I work with
+Python · Go · Terraform
+
+## Featured projects
+- cloud-tools</pre><h3>README generator</h3><p class="muted">A profile README drafted from your public data. Edit, copy, done.</p></div>
+        <div class="card c4 tile"><div class="mini-orbit" aria-hidden="true"><i></i><i></i><i></i><b>72</b></div><h3>Repo universe</h3><p class="muted">See which projects shine and which need context.</p></div>
+        <div class="card c4 tile"><div class="mini-card" aria-hidden="true"><b>72</b><span></span><span></span><span></span></div><h3>Score card and badge</h3><p class="muted">A PNG for LinkedIn and a badge for your README.</p></div>
+        <div class="card c4 tile"><svg class="mini-line" viewBox="0 0 200 80" aria-hidden="true"><polyline points="8,66 46,58 84,60 122,40 160,34 192,14"/></svg><h3>Score history</h3><p class="muted">Kept in your browser, so you can see progress. PDF and JSON export too.</p></div>
+      </div>
+    </section>
+
+    <section class="block reveal promo">
+      <h2>Who it's for</h2>
+      <div class="grid">
+        <div class="card c3"><h3>Job seekers</h3><p class="muted">Tidy what a recruiter sees before you apply.</p></div>
+        <div class="card c3"><h3>Students</h3><p class="muted">Learn what a clear profile includes while yours is young.</p></div>
+        <div class="card c3"><h3>Maintainers</h3><p class="muted">Find projects missing topics, licences or descriptions.</p></div>
+        <div class="card c3"><h3>Recruiters</h3><p class="muted">Skim best repos and compare two profiles. Not a skills test.</p></div>
       </div>
     </section>
 
     <section class="block reveal" id="faq">
       <h2>Questions</h2>
-      <details><summary>Do you store my data?</summary><p>No server of ours receives it. Your browser asks GitHub directly. Results are kept in this browser for an hour to save requests.</p></details>
+      <details><summary>Do you store my data?</summary><p>No server of ours receives it. Your browser asks GitHub directly. Fetched results are reused for an hour, and your score history stays in this browser until you clear it.</p></details>
       <details><summary>Why did I hit a limit?</summary><p>GitHub allows 60 requests an hour from one network without sign-in. The error message shows when you can try again.</p></details>
       <details><summary>Are private repositories or contributions counted?</summary><p>No. Only public profile and repository data is available without sign-in.</p></details>
       <details><summary>Is it really free?</summary><p>Yes. No account and no paywall.</p></details>
+    </section>
+    <section class="block reveal cta promo">
+      <h2>Ready to see yours?</h2>
+      <p class="muted">Free, no login, and the fixes come with it.</p>
+      <button class="btn" type="button" id="cta">Score my profile</button>
     </section>
   </main>
 
@@ -255,6 +340,12 @@ footer{margin-top:72px;padding:28px 0 40px;border-top:1px solid var(--line);text
     Built by <a href="https://eknathalabs.com">EknathaLabs</a>
   </footer>
 </div>
+
+<dialog id="palette" aria-label="Quick actions">
+  <input id="pal-q" placeholder="Jump to…" autocomplete="off" spellcheck="false" aria-label="Filter actions">
+  <div id="pal-list"></div>
+</dialog>
+<div id="print"></div>
 <script>
 'use strict';
 const SITE = 'https://github-profile-analyzer.eknathalabs.com/';
@@ -336,7 +427,7 @@ function buildFixes(f, user, repos) {
   if (noDesc.length) add('desc', `Describe ${plural(noDesc.length, 'repo')}`, 'add repo descriptions', `One sentence each. Start with ${names(noDesc)}.`, `${Math.min(60, noDesc.length * 2)} min`, n => { n.described = n.own; });
   const noTopic = own.filter(r => !(r.topics || []).length);
   if (noTopic.length) add('topics', `Tag ${plural(noTopic.length, 'repo')} with topics`, 'add topics', `Topics make repos show up in search. Start with ${names(noTopic)}.`, `${Math.min(45, noTopic.length)} min`, n => { n.tagged = n.own; });
-  if (f.own && f.recent < Math.min(5, f.own)) add('recent', 'Refresh a few projects', 'update recent projects', `Ship a real improvement to ${Math.min(5, f.own) - f.recent} more repos. ${f.recent} pushed in the last 90 days.`, 'ongoing', n => { n.recent = Math.min(5, n.own); });
+  if (f.own && f.recent < Math.min(5, f.own)) add('recent', 'Refresh a few projects', 'update recent projects', `Ship a real improvement to ${plural(Math.min(5, f.own) - f.recent, 'more repo')}. ${f.recent} pushed in the last 90 days.`, 'ongoing', n => { n.recent = Math.min(5, n.own); });
   if (!repos.some(r => r.name.toLowerCase() === user.login.toLowerCase())) add('readme', 'Create a profile README', 'add a profile README', `A public repo named ${user.login} shows its README on your profile. No points here, but it is the first thing visitors read.`, '15 min', () => {});
   return list.sort((x, y) => y.gain - x.gain);
 }
@@ -428,10 +519,18 @@ function orbitSvg(repos, total, link) {
 
 /* ---------- data ---------- */
 class Problem extends Error {}
+function showQuota(res) {
+  const left = res.headers.get('x-ratelimit-remaining');
+  if (left === null) return;
+  const el = $('#quota');
+  el.textContent = `${left} of ${res.headers.get('x-ratelimit-limit') || 60} GitHub requests left this hour`;
+  el.hidden = false;
+}
 async function gh(path, accept = 'application/vnd.github+json') {
   let res;
   try { res = await fetch('https://api.github.com/' + path, { headers: { Accept: accept } }); }
   catch { throw new Problem('Could not reach GitHub. Check your connection and try again.'); }
+  showQuota(res);
   if (res.status === 429 || (res.status === 403 && res.headers.get('x-ratelimit-remaining') === '0')) {
     const reset = Number(res.headers.get('x-ratelimit-reset')) * 1000;
     const when = reset ? `after ${new Date(reset).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'in up to an hour';
@@ -440,10 +539,10 @@ async function gh(path, accept = 'application/vnd.github+json') {
   return res;
 }
 const KEEP = ['name', 'full_name', 'description', 'stargazers_count', 'forks_count', 'fork', 'language', 'topics', 'pushed_at', 'html_url', 'archived'];
-async function load(login, step) {
+async function load(login, step, fresh) {
   const key = 'ekl-gpa:' + login.toLowerCase();
   const hit = store.get(key);
-  if (hit && Date.now() - hit.t < 36e5) { step('Using the copy saved in this browser'); return hit; }
+  if (!fresh && hit && Date.now() - hit.t < 36e5) { step('Using the copy saved in this browser'); return hit; }
   step('Reading profile');
   const ur = await gh('users/' + encodeURIComponent(login));
   if (ur.status === 404) throw new Problem(`No GitHub user called @${login}.`);
@@ -468,7 +567,7 @@ async function load(login, step) {
 
 /* ---------- report ---------- */
 let state = null, run = 0;
-async function analyze(raw) {
+async function analyze(raw, fresh) {
   const login = String(raw).trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i, '').replace(/^@/, '').replace(/\/.*$/, '');
   const status = $('#status'), go = $('#go');
   if (!/^[a-z\d][a-z\d-]{0,38}$/i.test(login)) {
@@ -489,7 +588,7 @@ async function analyze(raw) {
     steps.append(d);
   };
   try {
-    const data = await load(login, step);
+    const data = await load(login, step, fresh);
     step('Scoring');
     const facts = factsFrom(data.user, data.repos);
     const fixes = buildFixes(facts, data.user, data.repos);
@@ -498,6 +597,7 @@ async function analyze(raw) {
     if (mine !== run) return;
     state = { ...data, facts, fixes, s: score(facts), done: new Set(), filter: 'all', sort: 'worst', all: false };
     status.innerHTML = '';
+    state.history = record(data.user.login, data.t, state.s);
     render();
     try { history.replaceState(null, '', '?user=' + encodeURIComponent(data.user.login)); } catch { /* file:// pages */ }
   } catch (e) {
@@ -521,11 +621,18 @@ function render() {
         <div class="muted small">@${esc(user.login)}${user.location ? ' · ' + esc(user.location) : ''}${user.company ? ' · ' + esc(user.company) : ''}${site ? ` · <a href="${esc(site)}" target="_blank" rel="noopener nofollow">website</a>` : ''}</div>
         ${user.bio ? `<div class="small">${esc(user.bio)}</div>` : ''}</div>
       <a class="small" href="https://github.com/${esc(user.login)}" target="_blank" rel="noopener">Open on GitHub</a>
+      <button type="button" class="chip" id="refresh" title="Fetch again from GitHub">Refresh</button>
+      <button type="button" class="chip" id="pdf">Save as PDF</button>
+      <button type="button" class="chip" id="json">Download JSON</button>
     </div>
     <div class="tabs" role="tablist" aria-label="Report sections">${TABS.map(([id, label, ic], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${icon(ic)}${label}</button>`).join('')}</div>
     ${TABS.map(([id], i) => `<div class="panel" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" ${i ? 'hidden' : ''}></div>`).join('')}`;
   report.hidden = false;
   $('#landing').hidden = true;
+  $$('.promo').forEach(x => { x.hidden = true; });
+  $('#refresh').onclick = () => analyze(user.login, true);
+  $('#pdf').onclick = () => { buildPrint(); window.print(); };
+  $('#json').onclick = () => download(`${user.login}-github-report.json`, JSON.stringify(reportData(), null, 2), 'application/json');
   const tabs = $$('[role=tab]', report);
   tabs.forEach((t, i) => {
     t.onclick = () => openTab(t.id.slice(4));
@@ -557,7 +664,7 @@ function fixRow(x) {
   const done = state.done.has(x.id);
   return `<label class="fix ${done ? 'done' : ''}"><input type="checkbox" data-fix="${x.id}" ${done ? 'checked' : ''}>
     <span class="body"><strong>${esc(x.title)}</strong><br><span class="muted small">${esc(x.detail)}</span></span>
-    <span><span class="pill good">${x.gain > 0 ? '+' + x.gain + ' pts' : 'visibility'}</span><br><span class="muted small">${x.effort}</span></span></label>`;
+    <span><span class="pill good">${x.gain > 0 ? '+' + x.gain + (x.gain === 1 ? ' pt' : ' pts') : 'visibility'}</span><br><span class="muted small">${x.effort}</span></span></label>`;
 }
 function drawOverview(el) {
   const { s, facts, fixes } = state;
@@ -567,9 +674,11 @@ function drawOverview(el) {
     <div class="card c4 score-card">${ringSvg()}<div class="verdict">${verdict(s)}</div><div class="muted small">All listed fixes would take you to ${all.total}</div></div>
     <div class="card c4">${radarSvg(s.areas, all.areas)}<p class="muted small" style="text-align:center">Solid: today. Dashed: after the fixes.</p></div>
     <div class="card c4">${barsHtml(s.areas)}</div>
-    <div class="card c7"><h3>Your fastest points</h3>${fixes.length ? fixes.slice(0, 3).map(x => `<div class="fix" style="cursor:default"><span class="body"><strong>${esc(x.title)}</strong><br><span class="muted small">${esc(x.detail)}</span></span><span class="pill good">${x.gain > 0 ? '+' + x.gain + ' pts' : 'visibility'}</span></div>`).join('') + '<div class="row"><button class="btn" type="button" id="to-fix">See every fix</button></div>' : '<p class="muted">Nothing obvious left to fix. Keep shipping.</p>'}</div>
+    <div class="card c7"><h3>Your fastest points</h3>${fixes.length ? fixes.slice(0, 3).map(x => `<div class="fix" style="cursor:default"><span class="body"><strong>${esc(x.title)}</strong><br><span class="muted small">${esc(x.detail)}</span></span><span class="pill good">${x.gain > 0 ? '+' + x.gain + (x.gain === 1 ? ' pt' : ' pts') : 'visibility'}</span></div>`).join('') + '<div class="row"><button class="btn" type="button" id="to-fix">See every fix</button></div>' : '<p class="muted">Nothing obvious left to fix. Keep shipping.</p>'}</div>
     <div class="card c5"><h3>Recruiter first impression: ${sig.label}</h3>${sig.rows.map(([k, t]) => `<div class="signal">${icon(k)}<span class="sr">${k === 'good' ? 'Pass' : k === 'warn' ? 'Could be better' : 'Missing'}:</span><span>${t}</span></div>`).join('')}</div>
+    <div class="card c12" id="history">${historyHtml()}</div>
   </div>`;
+  wireHistory();
   runRing(el, s.total);
   const b = $('#to-fix', el);
   if (b) b.onclick = () => { openTab('fix'); $('#tab-fix').focus(); };
@@ -591,7 +700,9 @@ function drawFix(el) {
       ${sliders.map(([k, l, max]) => `<label class="slider"><span>${l}<strong data-out="${k}">${facts[k]}</strong></span><input type="range" min="0" max="${max}" value="${facts[k]}" data-slide="${k}"></label>`).join('')}
       <div class="row"><b style="font-size:30px" id="sim">${s.total}</b><span class="muted">projected</span><button type="button" class="btn ghost" id="reset">Reset</button></div></div>
     <div class="card c12"><h3>README gaps</h3><p class="muted small">Checks your 6 most starred repos. Runs only when you ask, because each README uses one GitHub request.</p><div id="readmes"><button class="btn" type="button" id="check">Check READMEs</button></div></div>
+    <div class="card c12" id="gen">${generatorHtml()}</div>
   </div>`;
+  wireGenerator($('#gen'));
   const total = fixes.reduce((a, x) => a + x.gain, 0);
   $$('[data-fix]', el).forEach(c => c.onchange = () => {
     state.done[c.checked ? 'add' : 'delete'](c.dataset.fix);
@@ -757,8 +868,13 @@ function drawShare(el) {
       <div class="row"><button type="button" class="btn" id="dl">Download PNG</button><button type="button" class="btn ghost" id="cp">Copy image</button><button type="button" class="btn ghost" id="ct">Copy share text</button></div>
       <p class="muted small" id="said" aria-live="polite"></p></div>
     <div class="card c5"><h3>Compare with another user</h3><form class="row" id="cmp" style="margin-top:0"><input class="text-in" aria-label="Second GitHub username" placeholder="their-username" maxlength="39" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Compare</button></form><div id="cmp-out" aria-live="polite"></div></div>
+    <div class="card c12"><h3>Score badge for your README</h3><span class="badge" role="img" aria-label="Preview: profile score ${s.total} out of 100"><span>profile score</span><b>${s.total}/100</b></span>
+      <p class="muted small">Preview. The badge image is served by shields.io and shows the score at the time you copy it.</p>
+      <textarea id="badge-md" readonly style="min-height:70px" aria-label="Badge markdown"></textarea><div class="row"><button type="button" class="btn" id="badge-copy">Copy badge markdown</button><span class="muted small" id="badge-said" aria-live="polite"></span></div></div>
     <div class="card c12"><h3>Roast or toast</h3><div class="row" style="margin-top:0"><button type="button" class="btn ghost" data-mood="roast">Roast me</button><button type="button" class="btn ghost" data-mood="toast">Toast me</button></div><div class="lines" id="lines" aria-live="polite"></div></div>
   </div>`;
+  $('#badge-md').value = badgeMd();
+  $('#badge-copy').onclick = () => copyFrom($('#badge-md'), $('#badge-said'));
   const canvas = $('canvas', el);
   drawCard(canvas);
   const img = new Image();
@@ -812,6 +928,167 @@ function drawShare(el) {
   });
 }
 
+/* ---------- score history (this browser only) ---------- */
+const SCORING = 2;
+const histKey = login => 'ekl-gpa-hist:' + login.toLowerCase();
+const dayOf = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const niceDay = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+function record(login, t, s) {
+  const saved = store.get(histKey(login));
+  const list = (Array.isArray(saved) ? saved : []).filter(e => e && e.v === SCORING && /^\d{4}-\d\d-\d\d$/.test(e.d) && Number.isFinite(e.total) && e.d !== dayOf(t));
+  list.push({ d: dayOf(t), total: s.total, v: SCORING });
+  list.sort((a, b) => a.d.localeCompare(b.d));
+  const kept = list.slice(-30);
+  store.set(histKey(login), kept);
+  return kept;
+}
+function historyHtml() {
+  const h = state.history;
+  const head = '<h3>Score history</h3>';
+  const clear = '<div class="row"><button type="button" class="chip" id="clear-hist">Clear history</button></div>';
+  if (h.length < 2) return `${head}<p class="muted">${h.length ? `First check saved: ${h[0].total} on ${niceDay(h[0].d)}. Check again on another day to see the change.` : 'History cleared.'}</p>${h.length ? clear : ''}`;
+  const now = h[h.length - 1], prev = h[h.length - 2], diff = now.total - prev.total;
+  const pts = h.map((e, i) => [10 + i * 580 / (h.length - 1), 80 - e.total * .7]);
+  return `${head}<p><strong style="color:var(--${diff < 0 ? 'bad' : 'good'})">${diff > 0 ? '+' : ''}${diff} points</strong> <span class="muted">since ${niceDay(prev.d)}</span></p>
+    <svg class="spark" viewBox="0 0 600 90" role="img" aria-label="${h.map(e => `${niceDay(e.d)}: ${e.total}`).join(', ')}"><polyline points="${pts.map(p => p.join(',')).join(' ')}"/>${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('')}</svg>${clear}`;
+}
+function wireHistory() {
+  const b = $('#clear-hist');
+  if (b) b.onclick = () => {
+    try { localStorage.removeItem(histKey(state.user.login)); } catch { /* storage blocked */ }
+    state.history = [];
+    $('#history').innerHTML = historyHtml();
+  };
+}
+
+/* ---------- export ---------- */
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function copyFrom(box, out) {
+  try { await navigator.clipboard.writeText(box.value); out.textContent = 'Copied.'; }
+  catch { box.select(); out.textContent = 'Selected. Press Ctrl or ⌘ C.'; }
+}
+function reportData() {
+  const { user, s, facts, fixes, history, t } = state;
+  return {
+    login: user.login, dataFetched: new Date(t).toISOString(), scoringVersion: SCORING, score: s.total, verdict: verdict(s),
+    areas: Object.fromEntries(AREAS.map(([k, l, m]) => [l, { points: s.areas[k], max: m }])),
+    facts, fixes: fixes.map(({ title, detail, effort, gain }) => ({ title, detail, effort, points: gain })), history
+  };
+}
+function buildPrint() {
+  const { user, s, facts, fixes, repos, t } = state;
+  const best = repos.filter(r => !r.fork).sort((a, b) => b.stargazers_count - a.stargazers_count).slice(0, 6);
+  $('#print').innerHTML = `<h1>${esc(user.name || user.login)}: ${s.total}/100</h1>
+    <div>github.com/${esc(user.login)} · ${verdict(s)} · data from ${niceDay(dayOf(t))} · scoring version ${SCORING}</div>
+    <h2>Score by area</h2><table><tr><th>Area</th><th>Points</th></tr>${AREAS.map(([k, l, m]) => `<tr><td>${l}</td><td>${s.areas[k]} of ${m}</td></tr>`).join('')}</table>
+    <h2>Fixes, biggest gain first</h2><ol>${fixes.map(x => `<li><strong>${esc(x.title)}</strong> (${x.gain > 0 ? '+' + x.gain + (x.gain === 1 ? ' pt' : ' pts') : 'visibility'}, ${x.effort}). ${esc(x.detail)}</li>`).join('') || '<li>Nothing obvious left.</li>'}</ol>
+    <h2>First impression: ${signals(facts).label}</h2><ul>${signals(facts).rows.map(([k, text]) => `<li>${k === 'good' ? 'Pass' : k === 'warn' ? 'Improve' : 'Missing'}: ${text}</li>`).join('')}</ul>
+    <h2>Best repositories</h2><ul>${best.map(r => `<li><strong>${esc(r.name)}</strong> (${plural(r.stargazers_count, 'star')}) ${esc(r.description || '')}</li>`).join('') || '<li>None yet.</li>'}</ul>
+    <p>Made with GitHub Profile Analyzer by EknathaLabs. Public data only.</p>`;
+}
+
+/* ---------- badge and profile README ---------- */
+const profileLink = () => `${SITE}?user=${encodeURIComponent(state.user.login)}`;
+const badgeMd = () => `[![GitHub profile score](https://img.shields.io/badge/profile_score-${state.s.total}%2F100-6c5cff)](${profileLink()})`;
+// Text from GitHub is flattened to one line and stripped of markdown and HTML control characters.
+const md = v => String(v ?? '').replace(/\s+/g, ' ').replace(/[\\`*_\[\]<>|#]/g, '\\$&').trim();
+function skillsOf(repos) {
+  const count = {};
+  repos.filter(r => !r.fork).forEach(r => [r.language, ...(r.topics || [])].filter(Boolean).forEach(x => {
+    const k = x.toLowerCase();
+    count[k] = count[k] || { name: x, n: 0 };
+    count[k].n++;
+  }));
+  return Object.values(count).sort((a, b) => b.n - a.n).slice(0, 10).map(x => x.name);
+}
+function generatorHtml() {
+  const { user, repos } = state;
+  const own = repos.filter(r => !r.fork && r.name.toLowerCase() !== user.login.toLowerCase())
+    .sort((a, b) => b.stargazers_count - a.stargazers_count || Date.parse(b.pushed_at) - Date.parse(a.pushed_at)).slice(0, 8);
+  const text = (id, label, value) => `<label class="field">${label}<input type="text" class="text-in" id="${id}" value="${esc(value)}"></label>`;
+  return `<h3>Profile README generator</h3><p class="muted small">Create a public repository named <strong>${esc(user.login)}</strong>, then paste this into its README.md.</p>
+    <div class="grid"><div class="c5">
+      ${text('g-name', 'Name', user.name || user.login)}
+      ${text('g-line', 'One-line introduction', (user.bio || '').replace(/\s+/g, ' '))}
+      ${text('g-now', 'Currently working on (optional)', '')}
+      ${text('g-skills', 'Skills, comma separated', skillsOf(repos).join(', '))}
+      <div class="small">Featured projects</div><div class="checks">${own.map((r, i) => `<label><input type="checkbox" data-proj="${i}" ${i < 4 ? 'checked' : ''}>${esc(r.name)}</label>`).join('') || '<span class="muted">No original repos yet.</span>'}</div>
+      <div class="checks"><label><input type="checkbox" id="g-badge">Include score badge</label></div>
+    </div>
+    <div class="c7"><textarea id="g-out" aria-label="README markdown, editable" spellcheck="false"></textarea>
+      <div class="row"><button type="button" class="btn" id="g-copy">Copy</button><button type="button" class="btn ghost" id="g-dl">Download README.md</button><button type="button" class="btn ghost" id="g-redo">Rebuild from fields</button></div>
+      <p class="muted small" id="g-said" aria-live="polite"></p></div></div>`;
+}
+function wireGenerator(el) {
+  const { user, repos } = state;
+  const own = repos.filter(r => !r.fork && r.name.toLowerCase() !== user.login.toLowerCase())
+    .sort((a, b) => b.stargazers_count - a.stargazers_count || Date.parse(b.pushed_at) - Date.parse(a.pushed_at)).slice(0, 8);
+  const out = $('#g-out', el);
+  const build = () => {
+    const val = id => $('#' + id, el).value.trim();
+    const lines = [`# Hi, I'm ${md(val('g-name') || user.login)}`, ''];
+    if (val('g-line')) lines.push(md(val('g-line')), '');
+    if (val('g-now')) lines.push(`**Currently working on:** ${md(val('g-now'))}`, '');
+    const skills = val('g-skills').split(',').map(md).filter(Boolean);
+    if (skills.length) lines.push('## Tech I work with', '', skills.join(' · '), '');
+    const picked = $$('[data-proj]:checked', el).map(c => own[c.dataset.proj]);
+    if (picked.length) lines.push('## Featured projects', '', ...picked.map(r => `- [${md(r.name)}](${safeUrl(r.html_url)})${r.description ? ': ' + md(r.description) : ''}`), '');
+    const links = [];
+    if (safeUrl(user.blog)) links.push(`- [Website](${safeUrl(user.blog).replace(/\(/g, '%28').replace(/\)/g, '%29')})`);
+    if (/^\w{1,15}$/.test(user.twitter_username || '')) links.push(`- [X](https://x.com/${user.twitter_username})`);
+    if (links.length) lines.push('## Find me', '', ...links, '');
+    if ($('#g-badge', el).checked) lines.push(badgeMd(), '');
+    out.value = lines.join('\n');
+  };
+  let edited = false;
+  out.oninput = () => { edited = true; };
+  $$('input', el).forEach(i => i.oninput = () => {
+    if (edited) { $('#g-said', el).textContent = 'You edited the text, so it was left as is. Use "Rebuild from fields" to replace it.'; return; }
+    build();
+  });
+  $('#g-redo', el).onclick = () => { edited = false; build(); $('#g-said', el).textContent = 'Rebuilt.'; };
+  $('#g-copy', el).onclick = () => copyFrom(out, $('#g-said', el));
+  $('#g-dl', el).onclick = () => download('README.md', out.value, 'text/markdown');
+  build();
+}
+
+/* ---------- quick actions ---------- */
+function goSearch() {
+  const input = $('#user');
+  input.scrollIntoView({ block: 'center' });
+  input.focus(); input.select();
+}
+function initPalette() {
+  const dlg = $('#palette'), q = $('#pal-q'), list = $('#pal-list');
+  let items = [], at = 0;
+  const jump = id => () => { const el = $(id); el.classList.add('in'); el.scrollIntoView(); };
+  const tab = id => () => { openTab(id); $('#tab-' + id).focus(); $('#report').scrollIntoView(); };
+  const all = () => [['Search a username', goSearch],
+    ...(state ? [['Overview', tab('overview')], ['Fix it', tab('fix')], ['README generator', () => { tab('fix')(); $('#gen').scrollIntoView(); }], ['Repos', tab('repos')], ['Share and badge', tab('share')], ['Save as PDF', () => $('#pdf').click()]] : []),
+    ['How scoring works', jump('#how')], ['Questions', jump('#faq')], ['Switch light or dark', () => $('#theme').click()]];
+  const draw = () => {
+    items = all().filter(([l]) => l.toLowerCase().includes(q.value.trim().toLowerCase()));
+    at = Math.max(0, Math.min(at, items.length - 1));
+    list.innerHTML = items.map(([l], i) => `<button type="button" class="${i === at ? 'on' : ''}" data-i="${i}">${l}</button>`).join('') || '<p class="muted small">No match.</p>';
+    $$('button', list).forEach(b => b.onclick = () => run(Number(b.dataset.i)));
+  };
+  const run = i => { const item = items[i]; if (!item) return; dlg.close(); item[1](); };
+  const open = () => { if (dlg.open) { dlg.close(); return; } q.value = ''; at = 0; draw(); dlg.showModal(); q.focus(); };
+  $('#palette-btn').onclick = open;
+  q.oninput = () => { at = 0; draw(); };
+  q.onkeydown = e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % (items.length || 1); draw(); }
+    if (e.key === 'Enter') { e.preventDefault(); run(at); }
+  };
+  dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); } });
+}
+
 /* ---------- landing ---------- */
 function drawSample() {
   const areas = { profile: 17, reach: 14, activity: 16, quality: 17, community: 8 };
@@ -856,6 +1133,9 @@ function init() {
     else { $('#user').value = ''; $('#user').focus(); }
   });
   drawSample();
+  $('#mini-radar').innerHTML = radarSvg({ profile: 17, reach: 14, activity: 16, quality: 17, community: 8 }, { profile: 20, reach: 16, activity: 17, quality: 20, community: 9 });
+  $('#cta').onclick = goSearch;
+  initPalette();
   typePlaceholder();
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });

@@ -9,9 +9,11 @@ What does your GitHub say about you? A score out of 100 and the fixes that raise
 
 ## Features
 - **Overview:** score, verdict, radar and the top three fixes
-- **Fix it:** checklist with live score, what-if simulator, README gaps
+- **Fix it:** checklist with live score, what-if simulator, README gaps, profile README generator
 - **Repos:** orbit view, freshness, languages, repo health
-- **Share:** score card PNG, compare two users, roast or toast
+- **Share:** score card PNG, score badge, compare two users, roast or toast
+- **Export and history:** PDF, JSON, score history saved in the browser
+- **Quick actions:** Ctrl / ⌘ K
 
 ## Scoring (100 points)
 | Area | Points | Based on |
@@ -25,6 +27,7 @@ What does your GitHub say about you? A score out of 100 and the fixes that raise
 ## Privacy and limits
 Static page with no backend. It calls only the GitHub API and loads the avatar from GitHub.
 GitHub allows 60 unauthenticated requests per hour; results are cached in the browser for an hour.
+Score history stays in the browser. The optional README badge image is served by shields.io.
 
 ## Deploy
 Push `index.html`, `og.png`, `CNAME`, `README.md` and `docs/` to the GitHub Pages branch. No build step.
