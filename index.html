@@ -211,6 +211,105 @@ textarea{width:100%;min-height:320px;resize:vertical;background:var(--panel2);co
   #print li{margin-bottom:4px;break-inside:avoid}
   @page{margin:14mm}
 }
+/* ---------- motion (v2.2) ---------- */
+.flyer{position:fixed;left:0;top:0;z-index:60;pointer-events:none;font-weight:700;font-size:14px;padding:2px 9px;border-radius:20px;background:var(--good);color:#062b1a}
+.spark-bit{position:fixed;left:0;top:0;width:8px;height:8px;border-radius:2px;z-index:60;pointer-events:none}
+.bar-row{border-radius:8px;transition:background .15s}.bar-row.feeding{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.score-card .chip{margin-top:2px}
+.weak{cursor:pointer}.weak .dot-w{fill:var(--warn)}
+.weak .halo{fill:none;stroke:var(--warn);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping 1.3s ease-out 1.8s 3 both}
+@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(2.8);opacity:0}}
+.linklike{background:none;border:0;padding:6px;color:var(--warn);font-size:13px;display:block;margin:0 auto;text-decoration:underline}
+.mini-ring{width:44px;height:44px;flex:none;transform:rotate(-90deg)}
+.mini-ring circle{fill:none;stroke-width:6}.mini-ring .t{stroke:var(--panel2)}.mini-ring .v{stroke:var(--good);transition:stroke-dashoffset .5s}
+.meter-radar{width:72px;height:68px;margin-left:auto;flex:none}
+.meter-radar .g{fill:none;stroke:color-mix(in srgb,var(--muted) 50%,transparent);stroke-width:3}.meter-radar .me{fill:color-mix(in srgb,var(--accent) 35%,transparent);stroke:var(--accent);stroke-width:4}
+#after{display:inline-block}
+.btn.ticked{position:relative;color:transparent!important}
+.tick{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;fill:none;stroke:var(--btnText);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.btn.ghost .tick{stroke:var(--good)}
+.tick path{stroke-dasharray:1;animation:draw .4s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1}}
+body.reporting .hero{padding:0;gap:0;animation:none}
+body.reporting .hero>*:not(#quota){display:none}
+body.reporting .hero #quota{margin-top:10px}
+.pill-search{font:13px ui-monospace,monospace;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--accent);background:transparent;border-radius:20px;min-height:40px;padding:0 14px}
+.ghost-box{position:fixed;z-index:55;pointer-events:none;border:2px solid var(--accent);border-radius:20px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.tabs .ink{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);transition:transform .25s cubic-bezier(.2,.8,.2,1),width .25s}
+.tabs button[aria-selected=true]{border-bottom-color:transparent}
+.panel.from-r{animation:fromR .3s ease-out both}.panel.from-l{animation:fromL .3s ease-out both}
+@keyframes fromR{from{opacity:0;transform:translateX(28px)}}
+@keyframes fromL{from{opacity:0;transform:translateX(-28px)}}
+.quota-bar{display:block;width:160px;height:4px;margin:5px auto 0;border-radius:2px;background:var(--panel2);overflow:hidden}
+.quota-bar i{display:block;height:100%;background:var(--accent2);transition:width .6s}
+.assembly{position:relative;height:176px;margin-bottom:8px}
+.assembly i{position:absolute;left:50%;top:50%;border:1px dashed var(--line);border-radius:50%}
+.assembly .r1{width:68px;height:68px;margin:-34px}.assembly .r2{width:108px;height:108px;margin:-54px}.assembly .r3{width:148px;height:148px;margin:-74px}
+.assembly b{position:absolute;left:50%;top:50%;translate:-50% -50%;font:700 18px system-ui}
+.assembly span{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--accent);animation:drop .45s cubic-bezier(.2,1.4,.4,1) both}
+.assembly span.hot{background:var(--warn)}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) scale(2)}}
+.skeleton{max-width:900px;margin:18px auto 0}
+.sk{background:linear-gradient(100deg,var(--panel2) 30%,color-mix(in srgb,var(--muted) 18%,var(--panel2)) 50%,var(--panel2) 70%) 0 0/300% 100%;animation:shimmer 1.2s linear infinite;border-radius:8px}
+.sk.round{width:120px;height:120px;border-radius:50%;margin:0 auto}.sk.tall{height:120px}.sk.line{height:14px;margin-bottom:12px}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
+.planet{cursor:pointer}.planet circle,.planet{transition:transform .2s}
+.space .planet:hover,.space a:focus-visible .planet{transform:scale(1.18)}
+#tip{position:fixed;z-index:50;translate:-50% -100%;pointer-events:none;background:#fff;color:#10111a;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;white-space:nowrap}
+#repo-dlg{padding:22px;margin:auto}
+#repo-dlg h3{overflow-wrap:anywhere}
+.facts{display:flex;gap:10px}.facts span{flex:1;background:var(--panel2);border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--muted)}.facts b{display:block;font-size:24px;color:var(--text)}
+.btn.link{display:inline-flex;align-items:center;text-decoration:none}
+button.openable{display:block;width:100%;text-align:left;background:transparent;border:1px solid var(--line);border-radius:12px;padding:12px;transition:transform .2s,border-color .2s}
+button.openable:hover{transform:translateY(-3px);border-color:var(--accent)}
+.repo[data-repo]{cursor:pointer}.repo button.name{background:none;border:0;padding:0;color:var(--accent);font-weight:600;text-align:left}
+.langs{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.donut{width:130px;height:130px;transform:rotate(-90deg);flex:none}
+.donut circle{fill:none;stroke-width:16;cursor:pointer;transition:stroke-width .2s,opacity .2s;animation:sweep .8s ease-out both}
+@keyframes sweep{from{stroke-dasharray:0 100}}
+.langs>div{flex:1 1 160px;min-width:0}
+.lang{display:flex;align-items:center;width:100%;min-height:36px;gap:2px;background:transparent;border:0;border-radius:8px;padding:0 8px;text-align:left;font-size:14px}
+.lang .muted{margin-left:auto}.lang.lit,.lang[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.picking .donut circle:not(.lit){opacity:.3}.picking .donut circle.lit{stroke-width:22}
+.planet,.openable,.repo{transition:opacity .2s,transform .2s,border-color .2s}
+.picking [data-lang]:not(.lit){opacity:.22}
+.duel{margin-top:10px}.duel .them{fill:color-mix(in srgb,var(--accent2) 22%,transparent);stroke:var(--accent2);stroke-width:2}
+.duel .from-left{animation:fromL .6s ease-out both}.duel .from-right{animation:fromR .6s ease-out both}
+tr.turn td{animation:flash .7s ease-out both}
+@keyframes flash{0%{opacity:0;background:color-mix(in srgb,var(--accent) 40%,transparent)}40%{opacity:1}100%{background:transparent}}
+.tilt{position:relative;overflow:visible}
+.tilt .shine{position:absolute;inset:0;border-radius:16px;overflow:hidden;pointer-events:none}
+.tilt .shine::after{content:"";position:absolute;top:-20%;bottom:-20%;width:35%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:shine 1s ease-in-out .55s forwards}
+@keyframes shine{to{left:130%}}
+.tilt.flip{animation:flip .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateY(-80deg)}}
+.window-bar #demo-label{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.window-bar .chip{margin-left:auto;min-height:26px;padding:2px 12px;font-size:12px}
+#sample{align-content:start}
+#sample>*{transition:opacity .25s,filter .25s}#sample.scanning>*{opacity:.3;filter:blur(2px)}
+#steps-grid{position:relative;padding-top:18px}
+#steps-grid::before{content:"";position:absolute;left:0;top:0;height:3px;width:calc(var(--p,0) * 100%);border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+#steps-grid .card{transition:border-color .3s,box-shadow .3s}#steps-grid .card.lit{border-color:var(--accent);box-shadow:0 0 34px rgba(108,92,255,.22)}
+#steps-grid .num{transition:background .3s,transform .3s}#steps-grid .lit .num{background:var(--accent);color:#fff;transform:scale(1.12)}
+@media (max-width:860px){#steps-grid{padding:0 0 0 16px}#steps-grid::before{width:3px;height:calc(var(--p,0) * 100%)}.meter-radar{display:none}.mini-ring{width:34px;height:34px;margin-left:auto}.pill-search{max-width:120px}}
+#word{display:inline-block;color:var(--accent2);font-weight:700}
+.tile{position:relative}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(138,125,255,.17),transparent 70%)}
+.tile:hover::after{opacity:1}
+.mini-card{transition:transform .35s}.tile.play .mini-card{transform:perspective(600px) rotateY(-14deg) rotateX(7deg) scale(1.04)}
+.tile.play .mini-orbit i{animation-duration:2.5s}
+.mini-line polyline{stroke-dasharray:400}.tile.play .mini-line polyline{animation:line 1s ease-out both}
+@keyframes line{from{stroke-dashoffset:400}}
+.tile.play .radar .grow{animation:grow .8s cubic-bezier(.2,1.2,.3,1) both}
+#palette[open]{animation:pop .18s ease-out both}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+#pal-list{position:relative}
+#pal-list .hl{position:absolute;left:0;right:0;top:0;height:40px;border-radius:8px;background:color-mix(in srgb,var(--accent) 24%,transparent);transition:transform .15s ease-out;pointer-events:none}
+#pal-list button{position:relative}
+#pal-list button.on,#pal-list button:hover{background:transparent}
+.wiping *{transition:none!important}
+.wiping::view-transition-old(root),.wiping::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce){.tilt .shine{display:none}.weak .halo{display:none}}
 </style>
 </head>
 <body>
@@ -238,6 +337,7 @@ textarea{width:100%;min-height:320px;resize:vertical;background:var(--panel2);co
       <a href="#faq">FAQ</a>
       <a href="https://github.com/eknathareddypuli/github-profile-analyzer" target="_blank" rel="noopener">Source code</a>
       <a class="icon-btn" href="https://github.com/eknathareddypuli/github-profile-analyzer" target="_blank" rel="noopener" aria-label="Star this project on GitHub" title="Star on GitHub" style="display:inline-flex"><svg class="i"><use href="#i-star"/></svg></a>
+      <button class="pill-search" id="pill" type="button" title="Search another username" hidden></button>
       <button class="icon-btn kbd" id="palette-btn" type="button" aria-label="Open quick actions (Control or Command K)" title="Ctrl / ⌘ K">⌘K</button>
       <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark"><svg class="i"><use href="#i-sun"/></svg></button>
     </nav>
@@ -247,7 +347,7 @@ textarea{width:100%;min-height:320px;resize:vertical;background:var(--panel2);co
     <div class="hero">
       <span class="eyebrow">// free · no login · runs in your browser</span>
       <h1>What does your GitHub say about you?</h1>
-      <p class="sub">Get a score out of 100 and the fixes that raise it most.</p>
+      <p class="sub">Get noticed by <span id="word">recruiters</span>.<br>A score out of 100 and the fixes that raise it most.</p>
       <form class="search" id="form" novalidate>
         <label>@<span class="sr">GitHub username</span><input id="user" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="your-username"></label>
         <button class="btn" id="go" type="submit">Score my profile</button>
@@ -265,7 +365,7 @@ textarea{width:100%;min-height:320px;resize:vertical;background:var(--panel2);co
 
     <div id="landing">
       <div class="window">
-        <div class="window-bar"><i></i><i></i><i></i><span>Sample report</span></div>
+        <div class="window-bar"><i></i><i></i><i></i><span id="demo-label">Sample report</span><button type="button" class="chip" id="demo-pause" aria-pressed="false">Pause</button></div>
         <div class="window-body grid" id="sample"></div>
       </div>
 
@@ -278,7 +378,7 @@ textarea{width:100%;min-height:320px;resize:vertical;background:var(--panel2);co
 
     <section class="block reveal promo">
       <h2>Three steps</h2>
-      <div class="grid">
+      <div class="grid" id="steps-grid">
         <div class="card c4"><span class="num">1</span><h3>Enter a username</h3><p class="muted">Any public GitHub profile. No account needed.</p></div>
         <div class="card c4"><span class="num">2</span><h3>See your score</h3><p class="muted">Five areas, each with the reason behind the points.</p></div>
         <div class="card c4"><span class="num">3</span><h3>Fix and check again</h3><p class="muted">Work down the list, refresh, and watch the score move.</p></div>
@@ -345,6 +445,8 @@ Python · Go · Terraform
   <input id="pal-q" placeholder="Jump to…" autocomplete="off" spellcheck="false" aria-label="Filter actions">
   <div id="pal-list"></div>
 </dialog>
+<dialog id="repo-dlg" aria-label="Repository details"></dialog>
+<div id="tip" role="status" hidden></div>
 <div id="print"></div>
 <script>
 'use strict';
@@ -505,7 +607,8 @@ function orbitSvg(repos, total, link) {
         <circle cx="${x}" cy="${y}" r="${size * 2}" fill="${KINDS[kind][0]}" opacity=".14"/><circle cx="${x}" cy="${y}" r="${size}" fill="${KINDS[kind][0]}"/>
         <text x="${x}" y="${Number(y) + size + 18}" text-anchor="middle">${esc(name)}</text><title>${esc(r.name)}: ${plural(r.stargazers_count, 'star')}, ${KINDS[kind][1].toLowerCase()}</title></g>`;
       const url = link && safeUrl(r.html_url);
-      return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${g}</a>` : g;
+      const p = `<g class="planet" data-lang="${esc(r.language || '')}" data-stars="${Number(r.stargazers_count) || 0}" ${link ? `data-repo="${esc(r.name)}"` : ''} style="transform-origin:${x}px ${y}px">${g}</g>`;
+      return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${p}</a>` : p;
     }).join('');
     return `<circle class="ringline" cx="360" cy="360" r="${rad}"/><g class="${ri % 2 ? 'ccw' : 'cw'}" style="transform-origin:360px 360px;animation-duration:${dur}s">${planets}</g>`;
   }).join('');
@@ -523,8 +626,11 @@ function showQuota(res) {
   const left = res.headers.get('x-ratelimit-remaining');
   if (left === null) return;
   const el = $('#quota');
-  el.textContent = `${left} of ${res.headers.get('x-ratelimit-limit') || 60} GitHub requests left this hour`;
+  const limit = Number(res.headers.get('x-ratelimit-limit')) || 60;
+  if (!$('.quota-bar', el)) el.innerHTML = '<span></span><span class="quota-bar" aria-hidden="true"><i style="width:100%"></i></span>';
+  el.firstElementChild.textContent = `${Number(left)} of ${limit} GitHub requests left this hour`;
   el.hidden = false;
+  requestAnimationFrame(() => { $('.quota-bar i', el).style.width = Math.max(0, Math.min(100, left / limit * 100)) + '%'; });
 }
 async function gh(path, accept = 'application/vnd.github+json') {
   let res;
@@ -539,10 +645,10 @@ async function gh(path, accept = 'application/vnd.github+json') {
   return res;
 }
 const KEEP = ['name', 'full_name', 'description', 'stargazers_count', 'forks_count', 'fork', 'language', 'topics', 'pushed_at', 'html_url', 'archived'];
-async function load(login, step, fresh) {
+async function load(login, step, fresh, onRepos = () => {}) {
   const key = 'ekl-gpa:' + login.toLowerCase();
   const hit = store.get(key);
-  if (!fresh && hit && Date.now() - hit.t < 36e5) { step('Using the copy saved in this browser'); return hit; }
+  if (!fresh && hit && Date.now() - hit.t < 36e5) { step('Using the copy saved in this browser'); onRepos(hit.repos); return hit; }
   step('Reading profile');
   const ur = await gh('users/' + encodeURIComponent(login));
   if (ur.status === 404) throw new Problem(`No GitHub user called @${login}.`);
@@ -554,7 +660,9 @@ async function load(login, step, fresh) {
     step(pages > 1 ? `Reading repositories, page ${p} of ${pages}` : 'Reading repositories');
     const rr = await gh(`users/${encodeURIComponent(login)}/repos?per_page=100&sort=pushed&page=${p}`);
     if (!rr.ok) throw new Problem(`GitHub could not list the repositories (${rr.status}).`);
-    for (const r of await rr.json()) {
+    const batch = await rr.json();
+    onRepos(batch);
+    for (const r of batch) {
       const o = Object.fromEntries(KEEP.map(k => [k, r[k]]));
       o.license = !!r.license;
       repos.push(o);
@@ -572,12 +680,16 @@ async function analyze(raw, fresh) {
   const status = $('#status'), go = $('#go');
   if (!/^[a-z\d][a-z\d-]{0,38}$/i.test(login)) {
     status.innerHTML = '<div class="card error">Enter a GitHub username: letters, numbers and hyphens.</div>';
-    $('#user').focus(); return;
+    document.body.classList.remove('reporting');
+    $('#user').focus(); shake(); return;
   }
   const mine = ++run;
   $('#user').value = login;
   go.disabled = true;
-  status.innerHTML = `<div class="card log"><div>$ analyze ${esc(login)}</div><div id="steps"></div><span class="cursor"></span></div>`;
+  status.innerHTML = `${assemblyHtml()}<div class="card log"><div>$ analyze ${esc(login)}</div><div id="steps"></div><span class="cursor"></span></div>${skeletonHtml()}`;
+  $('#landing').hidden = true;
+  $('#report').hidden = true;
+  $('.assembly').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
   const steps = $('#steps');
   const step = text => {
     if (mine !== run) return;
@@ -588,12 +700,12 @@ async function analyze(raw, fresh) {
     steps.append(d);
   };
   try {
-    const data = await load(login, step, fresh);
+    const data = await load(login, step, fresh, list => { if (mine === run) dropPlanets(list); });
     step('Scoring');
     const facts = factsFrom(data.user, data.repos);
     const fixes = buildFixes(facts, data.user, data.repos);
     step('Done');
-    if (!calm) await new Promise(r => setTimeout(r, 450));
+    await wait(900);
     if (mine !== run) return;
     state = { ...data, facts, fixes, s: score(facts), done: new Set(), filter: 'all', sort: 'worst', all: false };
     status.innerHTML = '';
@@ -603,7 +715,10 @@ async function analyze(raw, fresh) {
   } catch (e) {
     if (mine !== run) return;
     if (!(e instanceof Problem)) console.error(e);
+    $('#report').hidden = !state;
+    $('#landing').hidden = !!state;
     status.innerHTML = `<div class="card error" role="alert">${esc(e instanceof Problem ? e.message : 'Something went wrong while building the report.')}</div>`;
+    if (e instanceof Problem && e.message.startsWith('No GitHub user')) { document.body.classList.remove('reporting'); shake(); }
   } finally {
     if (mine === run) go.disabled = false;
   }
@@ -614,6 +729,7 @@ function render() {
   const { user, s } = state;
   const site = safeUrl(user.blog);
   const report = $('#report');
+  const land = enterReport();
   report.innerHTML = `
     <div class="who">
       <img src="${esc(safeUrl(user.avatar_url))}" alt="">
@@ -625,7 +741,7 @@ function render() {
       <button type="button" class="chip" id="pdf">Save as PDF</button>
       <button type="button" class="chip" id="json">Download JSON</button>
     </div>
-    <div class="tabs" role="tablist" aria-label="Report sections">${TABS.map(([id, label, ic], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${icon(ic)}${label}</button>`).join('')}</div>
+    <div class="tabs" role="tablist" aria-label="Report sections">${TABS.map(([id, label, ic], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${icon(ic)}${label}</button>`).join('')}<span class="ink" aria-hidden="true"></span></div>
     ${TABS.map(([id], i) => `<div class="panel" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" ${i ? 'hidden' : ''}></div>`).join('')}`;
   report.hidden = false;
   $('#landing').hidden = true;
@@ -644,10 +760,15 @@ function render() {
     };
   });
   state.drawn = new Set();
+  state.tab = 0;
   openTab('overview');
-  report.scrollIntoView({ block: 'start' });
+  scrollTo({ top: 0, behavior: 'instant' });
+  land();
 }
 function openTab(id) {
+  const now = TABS.findIndex(t => t[0] === id), panel = $('#panel-' + id);
+  if (now !== state.tab) { panel.classList.remove('from-l', 'from-r'); panel.classList.add(now > state.tab ? 'from-r' : 'from-l'); }
+  state.tab = now;
   for (const [t] of TABS) {
     const on = t === id;
     $('#tab-' + t).setAttribute('aria-selected', on);
@@ -658,6 +779,7 @@ function openTab(id) {
     state.drawn.add(id);
     ({ overview: drawOverview, fix: drawFix, repos: drawRepos, share: drawShare })[id]($('#panel-' + id));
   }
+  moveInk(id);
 }
 
 function fixRow(x) {
@@ -671,15 +793,16 @@ function drawOverview(el) {
   const all = projected(facts, fixes, new Set(fixes.map(x => x.id)));
   const sig = signals(facts);
   el.innerHTML = `<div class="grid">
-    <div class="card c4 score-card">${ringSvg()}<div class="verdict">${verdict(s)}</div><div class="muted small">All listed fixes would take you to ${all.total}</div></div>
-    <div class="card c4">${radarSvg(s.areas, all.areas)}<p class="muted small" style="text-align:center">Solid: today. Dashed: after the fixes.</p></div>
+    <div class="card c4 score-card">${ringSvg()}<span class="pill" id="since" hidden></span><div class="verdict">${verdict(s)}</div><div class="muted small">All listed fixes would take you to ${all.total}</div><button type="button" class="chip" id="replay">Replay breakdown</button></div>
+    <div class="card c4">${radarSvg(s.areas, all.areas)}<p class="muted small" style="text-align:center">Solid: today. Dashed: after the fixes.</p><button type="button" class="linklike" id="weakest"></button></div>
     <div class="card c4">${barsHtml(s.areas)}</div>
     <div class="card c7"><h3>Your fastest points</h3>${fixes.length ? fixes.slice(0, 3).map(x => `<div class="fix" style="cursor:default"><span class="body"><strong>${esc(x.title)}</strong><br><span class="muted small">${esc(x.detail)}</span></span><span class="pill good">${x.gain > 0 ? '+' + x.gain + (x.gain === 1 ? ' pt' : ' pts') : 'visibility'}</span></div>`).join('') + '<div class="row"><button class="btn" type="button" id="to-fix">See every fix</button></div>' : '<p class="muted">Nothing obvious left to fix. Keep shipping.</p>'}</div>
     <div class="card c5"><h3>Recruiter first impression: ${sig.label}</h3>${sig.rows.map(([k, t]) => `<div class="signal">${icon(k)}<span class="sr">${k === 'good' ? 'Pass' : k === 'warn' ? 'Could be better' : 'Missing'}:</span><span>${t}</span></div>`).join('')}</div>
     <div class="card c12" id="history">${historyHtml()}</div>
   </div>`;
   wireHistory();
-  runRing(el, s.total);
+  nudgeWeakest(el);
+  overviewScore(el);
   const b = $('#to-fix', el);
   if (b) b.onclick = () => { openTab('fix'); $('#tab-fix').focus(); };
 }
@@ -693,9 +816,9 @@ function drawFix(el) {
     ['recent', 'Repos pushed in 90 days', own], ['forked', 'Forks of other projects', Math.max(10, facts.forked)]
   ];
   el.innerHTML = `<div class="grid">
-    <div class="card c12 meter"><span class="muted">Score with ticked fixes</span><b>${s.total}</b><span class="muted">→</span><b id="after" style="color:var(--good)">${s.total}</b><span class="pill" id="delta">Tick a fix</span></div>
+    <div class="card c12 meter"><span class="muted">Score with ticked fixes</span><b>${s.total}</b><span class="muted">→</span><b id="after" style="color:var(--good)">${s.total}</b><span class="pill" id="delta">Tick a fix</span>${meterVisuals(s.areas)}</div>
     <div class="card c7"><h3>Your fastest points</h3>${fixes.map(fixRow).join('') || '<p class="muted">Nothing obvious left to fix.</p>'}</div>
-    <div class="card c5"><h3>What if you fixed it?</h3>
+    <div class="card c5" id="whatif"><h3>What if you fixed it?</h3>
       <div class="checks">${FIELDS.map(([k, l]) => `<label><input type="checkbox" data-field="${k}" ${facts.fields[k] ? 'checked' : ''}>${l}</label>`).join('')}</div>
       ${sliders.map(([k, l, max]) => `<label class="slider"><span>${l}<strong data-out="${k}">${facts[k]}</strong></span><input type="range" min="0" max="${max}" value="${facts[k]}" data-slide="${k}"></label>`).join('')}
       <div class="row"><b style="font-size:30px" id="sim">${s.total}</b><span class="muted">projected</span><button type="button" class="btn ghost" id="reset">Reset</button></div></div>
@@ -703,12 +826,13 @@ function drawFix(el) {
     <div class="card c12" id="gen">${generatorHtml()}</div>
   </div>`;
   wireGenerator($('#gen'));
+  shownTotal = s.total;
   const total = fixes.reduce((a, x) => a + x.gain, 0);
   $$('[data-fix]', el).forEach(c => c.onchange = () => {
     state.done[c.checked ? 'add' : 'delete'](c.dataset.fix);
     c.closest('.fix').classList.toggle('done', c.checked);
-    const p = projected(facts, fixes, state.done).total;
-    countUp($('#after'), p, 500);
+    const next = projected(facts, fixes, state.done), p = next.total;
+    payoff(c, fixes.find(x => x.id === c.dataset.fix).gain, next);
     $('#delta').textContent = state.done.size ? `+${p - s.total} points` : total ? 'Tick a fix' : 'No points left here';
   });
   const sim = () => {
@@ -782,8 +906,8 @@ function drawRepos(el) {
   el.innerHTML = `<div class="grid">
     <div class="c12 space">${orbitSvg(repos, s.total, true)}</div>
     <div class="card c7"><h3>Repo freshness</h3><p class="muted small">Repos by the month of their latest push. This is not a contribution calendar.</p><div class="months">${months.map(m => `<div title="${m.n} repos"><span>${m.n || ''}</span><i style="height:${m.n / peak * 80}px"></i><span>${m.label}</span></div>`).join('')}</div></div>
-    <div class="card c5"><h3>Languages</h3>${top.map(([l, n]) => `<div class="bar-row"><div class="top"><span>${esc(l)}</span><span class="muted">${plural(n, 'repo')}</span></div><div class="bar"><i style="width:${n / withLang * 100}%"></i></div></div>`).join('') || '<p class="muted">No language data.</p>'}</div>
-    <div class="card c12"><h3>Best work</h3><div class="grid">${best.map(r => `<div class="c4" style="overflow-wrap:anywhere"><a href="${esc(safeUrl(r.html_url))}" target="_blank" rel="noopener"><strong>${esc(r.name)}</strong></a><div class="muted small">${esc(r.description || 'No description')}</div><div class="small">${plural(r.stargazers_count, 'star')}${r.language ? ' · ' + esc(r.language) : ''}</div></div>`).join('')}</div></div>
+    <div class="card c5"><h3>Languages</h3>${langHtml(top, withLang)}<p class="muted small">By number of repos. Pick one to highlight its repos.</p></div>
+    <div class="card c12"><h3>Best work</h3><div class="grid">${best.map(r => `<div class="c4" style="overflow-wrap:anywhere"><button type="button" class="openable" data-repo="${esc(r.name)}" data-lang="${esc(r.language || '')}"><strong>${esc(r.name)}</strong><span class="muted small" style="display:block">${esc(r.description || 'No description')}</span><span class="small">${plural(r.stargazers_count, 'star')}${r.language ? ' · ' + esc(r.language) : ''}</span></button></div>`).join('')}</div></div>
     <div class="card c12"><h3>Repo health</h3>
       <div class="toolbar">${[['filter', 'all', 'All'], ['filter', 'work', 'Needs work'], ['filter', 'ok', 'Healthy'], ['sort', 'worst', 'Worst first'], ['sort', 'best', 'Best first'], ['sort', 'stars', 'By stars']].map(([k, v, l]) => `<button type="button" class="chip" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>
       <div id="health"></div></div>
@@ -794,13 +918,16 @@ function drawRepos(el) {
     if (state.filter !== 'all') rows = rows.filter(x => (x.h.n >= 70) === (state.filter === 'ok'));
     rows.sort((a, b) => state.sort === 'stars' ? b.r.stargazers_count - a.r.stargazers_count : (a.h.n - b.h.n) * (state.sort === 'worst' ? 1 : -1));
     const shown = state.all ? rows : rows.slice(0, 8);
-    $('#health').innerHTML = (shown.map(({ r, h }) => `<div class="repo"><div class="grade" style="color:var(--${h.n >= 70 ? 'good' : h.n >= 55 ? 'warn' : 'bad'})">${h.grade}</div><div><a href="${esc(safeUrl(r.html_url))}" target="_blank" rel="noopener">${esc(r.name)}</a>${r.archived ? ' <span class="pill">archived</span>' : ''}<br><span class="muted small">${h.miss.length ? 'Add: ' + h.miss.join(', ') : 'Nothing missing'}</span></div></div>`).join('') || '<p class="muted">No repos match this filter.</p>') +
+    $('#health').innerHTML = (shown.map(({ r, h }) => `<div class="repo" data-repo="${esc(r.name)}" data-lang="${esc(r.language || '')}"><div class="grade" style="color:var(--${h.n >= 70 ? 'good' : h.n >= 55 ? 'warn' : 'bad'})">${h.grade}</div><div><button type="button" class="name">${esc(r.name)}</button>${r.archived ? ' <span class="pill">archived</span>' : ''}<br><span class="muted small">${h.miss.length ? 'Add: ' + h.miss.join(', ') : 'Nothing missing'}</span></div></div>`).join('') || '<p class="muted">No repos match this filter.</p>') +
       (rows.length > 8 ? `<div class="row"><button type="button" class="btn ghost" id="more">${state.all ? 'Show fewer' : `Show all ${rows.length}`}</button></div>` : '');
     const more = $('#more');
-    if (more) more.onclick = () => { state.all = !state.all; draw(); };
+    if (more) more.onclick = () => { state.all = !state.all; redraw(); };
   };
-  $$('[data-k]', el).forEach(b => b.onclick = () => { state[b.dataset.k] = b.dataset.v; draw(); });
+  const relight = wireLangs(el);
+  const redraw = () => { glide($('#health'), draw); relight(); };
+  $$('[data-k]', el).forEach(b => b.onclick = () => { state[b.dataset.k] = b.dataset.v; redraw(); });
   draw();
+  wireRepos(el);
 }
 
 /* ---------- share ---------- */
@@ -864,7 +991,7 @@ const TOASTS = [
 function drawShare(el) {
   const { user, s, facts } = state;
   el.innerHTML = `<div class="grid">
-    <div class="card c7"><h3>Your score card</h3><div class="tilt"><canvas width="1200" height="630" role="img" aria-label="Score card: ${s.total} out of 100"></canvas></div>
+    <div class="card c7"><h3>Your score card</h3><div class="tilt flip"><canvas width="1200" height="630" role="img" aria-label="Score card: ${s.total} out of 100"></canvas><span class="shine" aria-hidden="true"></span></div>
       <div class="row"><button type="button" class="btn" id="dl">Download PNG</button><button type="button" class="btn ghost" id="cp">Copy image</button><button type="button" class="btn ghost" id="ct">Copy share text</button></div>
       <p class="muted small" id="said" aria-live="polite"></p></div>
     <div class="card c5"><h3>Compare with another user</h3><form class="row" id="cmp" style="margin-top:0"><input class="text-in" aria-label="Second GitHub username" placeholder="their-username" maxlength="39" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Compare</button></form><div id="cmp-out" aria-live="polite"></div></div>
@@ -874,7 +1001,7 @@ function drawShare(el) {
     <div class="card c12"><h3>Roast or toast</h3><div class="row" style="margin-top:0"><button type="button" class="btn ghost" data-mood="roast">Roast me</button><button type="button" class="btn ghost" data-mood="toast">Toast me</button></div><div class="lines" id="lines" aria-live="polite"></div></div>
   </div>`;
   $('#badge-md').value = badgeMd();
-  $('#badge-copy').onclick = () => copyFrom($('#badge-md'), $('#badge-said'));
+  $('#badge-copy').onclick = e => copyFrom($('#badge-md'), $('#badge-said'), e.currentTarget);
   const canvas = $('canvas', el);
   drawCard(canvas);
   const img = new Image();
@@ -891,11 +1018,11 @@ function drawShare(el) {
   $('#cp').onclick = async () => {
     try {
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': new Promise(r => canvas.toBlob(r)) })]);
-      say('Image copied.');
+      say('Image copied.'); tick($('#cp'));
     } catch { say('This browser cannot copy images. Use Download PNG.'); }
   };
   $('#ct').onclick = async () => {
-    try { await navigator.clipboard.writeText(shareText()); say('Share text copied.'); }
+    try { await navigator.clipboard.writeText(shareText()); say('Share text copied.'); tick($('#ct')); }
     catch { say(shareText()); }
   };
   if (!calm) {
@@ -915,7 +1042,8 @@ function drawShare(el) {
       const d = await load(other, () => {});
       const o = score(factsFrom(d.user, d.repos));
       const row = (l, a, b) => `<tr><td>${l}</td><td class="${a > b ? 'win' : ''}">${a}</td><td class="${b > a ? 'win' : ''}">${b}</td></tr>`;
-      out.innerHTML = `<table><tr><th>Area</th><th>@${esc(user.login)}</th><th>@${esc(d.user.login)}</th></tr>${AREAS.map(([k, l]) => row(l, s.areas[k], o.areas[k])).join('')}${row('<strong>Total</strong>', s.total, o.total)}</table>`;
+      out.innerHTML = `${faceOff(s.areas, o.areas)}<table><tr><th>Area</th><th>@${esc(user.login)}</th><th>@${esc(d.user.login)}</th></tr>${AREAS.map(([k, l]) => row(l, s.areas[k], o.areas[k])).join('')}${row('<strong>Total</strong>', s.total, o.total)}</table>`;
+      if (!calm) $$('tr', out).slice(1).forEach((tr, i) => { tr.classList.add('turn'); $$('td', tr).forEach(td => { td.style.animationDelay = (.5 + i * .22) + 's'; }); });
     } catch (err) { out.innerHTML = `<p style="color:var(--bad)">${esc(err.message)}</p>`; }
   };
   $$('[data-mood]', el).forEach(b => b.onclick = () => {
@@ -968,8 +1096,8 @@ function download(name, text, type) {
   a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-async function copyFrom(box, out) {
-  try { await navigator.clipboard.writeText(box.value); out.textContent = 'Copied.'; }
+async function copyFrom(box, out, btn) {
+  try { await navigator.clipboard.writeText(box.value); out.textContent = 'Copied.'; tick(btn); }
   catch { box.select(); out.textContent = 'Selected. Press Ctrl or ⌘ C.'; }
 }
 function reportData() {
@@ -1052,13 +1180,14 @@ function wireGenerator(el) {
     build();
   });
   $('#g-redo', el).onclick = () => { edited = false; build(); $('#g-said', el).textContent = 'Rebuilt.'; };
-  $('#g-copy', el).onclick = () => copyFrom(out, $('#g-said', el));
+  $('#g-copy', el).onclick = e => copyFrom(out, $('#g-said', el), e.currentTarget);
   $('#g-dl', el).onclick = () => download('README.md', out.value, 'text/markdown');
   build();
 }
 
 /* ---------- quick actions ---------- */
 function goSearch() {
+  document.body.classList.remove('reporting');
   const input = $('#user');
   input.scrollIntoView({ block: 'center' });
   input.focus(); input.select();
@@ -1074,15 +1203,21 @@ function initPalette() {
   const draw = () => {
     items = all().filter(([l]) => l.toLowerCase().includes(q.value.trim().toLowerCase()));
     at = Math.max(0, Math.min(at, items.length - 1));
-    list.innerHTML = items.map(([l], i) => `<button type="button" class="${i === at ? 'on' : ''}" data-i="${i}">${l}</button>`).join('') || '<p class="muted small">No match.</p>';
-    $$('button', list).forEach(b => b.onclick = () => run(Number(b.dataset.i)));
+    list.innerHTML = items.length ? '<span class="hl" aria-hidden="true"></span>' + items.map(([l], i) => `<button type="button" data-i="${i}">${l}</button>`).join('') : '<p class="muted small">No match.</p>';
+    $$('button', list).forEach(b => { b.onclick = () => run(Number(b.dataset.i)); b.onpointerenter = () => { at = Number(b.dataset.i); mark(); }; });
+    mark();
+  };
+  const mark = () => {
+    const all = $$('button', list), hl = $('.hl', list);
+    all.forEach((b, i) => b.classList.toggle('on', i === at));
+    if (hl && all[at]) hl.style.transform = `translateY(${at * 40}px)`;
   };
   const run = i => { const item = items[i]; if (!item) return; dlg.close(); item[1](); };
   const open = () => { if (dlg.open) { dlg.close(); return; } q.value = ''; at = 0; draw(); dlg.showModal(); q.focus(); };
   $('#palette-btn').onclick = open;
   q.oninput = () => { at = 0; draw(); };
   q.onkeydown = e => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % (items.length || 1); draw(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % (items.length || 1); mark(); }
     if (e.key === 'Enter') { e.preventDefault(); run(at); }
   };
   dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
@@ -1123,10 +1258,10 @@ function init() {
   const root = document.documentElement;
   const saved = store.get('ekl-gpa-theme');
   root.dataset.theme = saved === 'light' ? 'light' : 'dark';
-  $('#theme').onclick = () => {
+  $('#theme').onclick = () => wipeTheme(() => {
     root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
     store.set('ekl-gpa-theme', root.dataset.theme);
-  };
+  }, $('#theme'));
   $('#form').onsubmit = e => { e.preventDefault(); analyze($('#user').value); };
   $$('[data-try]').forEach(b => b.onclick = () => {
     if (b.dataset.try) analyze(b.dataset.try);
@@ -1144,7 +1279,411 @@ function init() {
   const q = new URLSearchParams(location.search).get('user');
   if (q) analyze(q);
 }
+
+/* ================= motion (v2.2) =================
+   Every helper does nothing, or jumps to the end state, when the visitor prefers reduced motion. */
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
+const anim = (el, frames, opts) => (calm || !el || !el.animate ? null : el.animate(frames, { duration: 300, easing: EASE, ...opts }));
+function tween(ms, fn) {
+  if (calm) { fn(1); return Promise.resolve(); }
+  return new Promise(done => {
+    const t0 = performance.now();
+    (function step(t) {
+      const p = Math.min(1, Math.max(0, (t - t0) / ms));
+      fn(1 - Math.pow(1 - p, 3));
+      if (p < 1) requestAnimationFrame(step); else done();
+    })(t0);
+  });
+}
+function setRing(root, v) {
+  const val = $('.ring .val', root);
+  val.style.transition = 'none';
+  val.style.strokeDashoffset = RING * (1 - v / 100);
+  $('.ring text', root).textContent = Math.round(v);
+}
+const ringTo = (root, from, to, ms) => tween(ms, p => setRing(root, from + (to - from) * p));
+function fly(text, from, to) {
+  if (calm || !from || !to) return Promise.resolve();
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  const el = document.createElement('span');
+  el.className = 'flyer'; el.textContent = text; el.setAttribute('aria-hidden', 'true');
+  document.body.append(el);
+  const at = r => `translate(${r.left + r.width / 2}px,${r.top + r.height / 2}px) translate(-50%,-50%)`;
+  const x = el.animate([{ transform: at(a), opacity: 0 }, { transform: at(a) + ' scale(1.25)', opacity: 1, offset: .15 }, { transform: at(b) + ' scale(.8)', opacity: .9 }], { duration: 520, easing: EASE });
+  return x.finished.catch(() => {}).then(() => el.remove());
+}
+// 9. Short burst when a score crosses 80 upwards.
+function burst(el) {
+  if (calm || !el) return;
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('i');
+    p.className = 'spark-bit'; p.setAttribute('aria-hidden', 'true');
+    p.style.background = ['#8a7dff', '#4fd8ff', '#4ade9a', '#ffbe55'][i % 4];
+    document.body.append(p);
+    const a = i / 28 * Math.PI * 2, d = 70 + (i % 5) * 18;
+    p.animate([{ transform: `translate(${cx}px,${cy}px)`, opacity: 1 }, { transform: `translate(${cx + Math.cos(a) * d}px,${cy + Math.sin(a) * d + 30}px) scale(.3)`, opacity: 0 }], { duration: 850, easing: EASE }).finished.catch(() => {}).then(() => p.remove());
+  }
+}
+const crossed = (from, to) => from < 80 && to >= 80;
+
+/* 2 and 4. Score build-up, or movement from the last check. */
+async function buildUp(el) {
+  const { s } = state, ring = $('.ring', el), rows = $$('.bar-row', el);
+  setRing(el, 0);
+  let sum = 0;
+  for (let i = 0; i < AREAS.length; i++) {
+    const pts = s.areas[AREAS[i][0]];
+    if (!el.isConnected) return;
+    rows[i].classList.add('feeding');
+    if (!el.hidden && pts) await fly('+' + pts, rows[i], ring);
+    const next = Math.min(100, sum + pts);
+    await ringTo(el, sum, next, 160);
+    sum = next;
+    rows[i].classList.remove('feeding');
+  }
+}
+async function overviewScore(el) {
+  const { s, history: h } = state;
+  $('.ring', el).setAttribute('aria-label', `Profile score ${s.total} out of 100`);
+  const prev = h.length > 1 ? h[h.length - 2].total : null;
+  const replay = $('#replay', el);
+  replay.hidden = calm;
+  replay.onclick = async () => { replay.disabled = true; await buildUp(el); replay.disabled = false; };
+  if (calm) { setRing(el, s.total); }
+  if (prev !== null && prev !== s.total) {
+    const d = s.total - prev, tag = $('#since', el);
+    tag.textContent = `${d > 0 ? '+' : ''}${d} since last check`;
+    tag.className = 'pill ' + (d > 0 ? 'good' : 'bad');
+    tag.hidden = false;
+    if (calm) return;
+    setRing(el, prev);
+    await wait(700);
+    await ringTo(el, prev, s.total, 900);
+    anim(tag, [{ transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 400 });
+    if (crossed(prev, s.total)) burst($('.ring', el));
+    return;
+  }
+  if (calm) return;
+  replay.disabled = true;
+  setRing(el, 0);
+  await wait(450);
+  await buildUp(el);
+  replay.disabled = false;
+}
+
+/* 22. Pulse the weakest radar point and link it to what moves it. */
+const radarPoint = (i, r) => { const a = (-90 + 72 * i) * Math.PI / 180; return [170 + r * Math.cos(a), 150 + r * Math.sin(a)]; };
+const radarPoints = areas => AREAS.map(([k, , m], i) => radarPoint(i, 105 * areas[k] / m).map(n => n.toFixed(1)).join(',')).join(' ');
+const AREA_FIXES = { profile: FIELDS.map(f => f[0]), quality: ['desc', 'topics'], activity: ['recent'], reach: [], community: [] };
+function nudgeWeakest(el) {
+  const { s } = state;
+  const i = AREAS.map(([k, , m], n) => [n, s.areas[k] / m]).sort((a, b) => a[1] - b[1])[0][0];
+  const [key, label, max] = AREAS[i];
+  const [x, y] = radarPoint(i, 105 * s.areas[key] / max);
+  const svg = $('.radar', el);
+  svg.insertAdjacentHTML('beforeend', `<g class="weak" aria-hidden="true"><circle class="halo" cx="${x}" cy="${y}" r="7"/><circle class="dot-w" cx="${x}" cy="${y}" r="5"/></g>`);
+  const go = () => {
+    openTab('fix');
+    const hits = AREA_FIXES[key].map(id => $(`[data-fix="${id}"]`)).filter(Boolean).map(c => c.closest('.fix'));
+    const targets = hits.length ? hits : [$('#whatif')];
+    targets[0].scrollIntoView({ block: 'center' });
+    targets.forEach(t => anim(t, [{ background: 'rgba(138,125,255,.35)' }, { background: 'rgba(138,125,255,0)' }], { duration: 1600 }));
+    $('#tab-fix').focus({ preventScroll: true });
+  };
+  $('.weak', svg).onclick = go;
+  const b = $('#weakest', el);
+  b.textContent = `Weakest: ${label} ${s.areas[key]}/${max}. See what moves it`;
+  b.onclick = go;
+}
+
+/* 1. Ticking a fix: points fly to the meter, ring advances, radar reshapes. */
+let shownAreas = null;
+function meterVisuals(areas) {
+  shownAreas = { ...areas };
+  const grid = AREAS.map((_, i) => radarPoint(i, 105).join(',')).join(' ');
+  return `<svg class="mini-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="t" cx="22" cy="22" r="18"/><circle class="v" cx="22" cy="22" r="18" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - state.s.total}"/></svg>
+    <svg class="meter-radar" viewBox="55 35 230 220" aria-hidden="true"><polygon class="g" points="${grid}"/><polygon class="me" points="${radarPoints(areas)}"/></svg>`;
+}
+let shownTotal = 0;
+async function payoff(box, gain, next) {
+  const row = box.closest('.fix'), meter = $('.meter'), before = shownTotal;
+  shownTotal = next.total;
+  if (box.checked && gain > 0) await fly('+' + gain, $('.pill', row), $('#after'));
+  countUp($('#after'), next.total, 500);
+  $('.mini-ring .v', meter).style.strokeDashoffset = 100 - next.total;
+  const from = shownAreas, poly = $('.meter-radar .me', meter);
+  tween(500, p => {
+    shownAreas = Object.fromEntries(AREAS.map(([k]) => [k, from[k] + (next.areas[k] - from[k]) * p]));
+    poly.setAttribute('points', radarPoints(shownAreas));
+  });
+  anim($('#after'), [{ transform: 'scale(1.3)' }, { transform: 'scale(1)' }]);
+  if (crossed(before, next.total)) burst($('#after'));
+}
+
+/* 10. A button becomes a drawn check mark for a moment. */
+function tick(btn) {
+  if (!btn || btn.classList.contains('ticked')) return;
+  btn.style.minWidth = btn.offsetWidth + 'px';
+  btn.classList.add('ticked');
+  btn.insertAdjacentHTML('beforeend', '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m5 12 4.5 4.5L19 7"/></svg>');
+  setTimeout(() => { btn.classList.remove('ticked'); const t = $('.tick', btn); if (t) t.remove(); }, 1400);
+}
+
+/* 25. One short shake. */
+const shake = () => anim($('#form'), [0, -10, 9, -6, 4, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 380, easing: 'ease-out' });
+
+/* 3. The search box moves into the header; the avatar travels into the report. */
+function enterReport() {
+  const form = $('#form'), from = form.getBoundingClientRect();
+  const first = !document.body.classList.contains('reporting');
+  document.body.classList.add('reporting');
+  const pill = $('#pill');
+  pill.textContent = '@' + state.user.login;
+  pill.hidden = false;
+  return () => {
+    const img = $('.who img');
+    if (calm || !first || !from.width) return;
+    const to = pill.getBoundingClientRect(), ghost = document.createElement('div');
+    ghost.className = 'ghost-box'; ghost.setAttribute('aria-hidden', 'true');
+    document.body.append(ghost);
+    const box = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    ghost.animate([{ ...box(from), opacity: .9 }, { ...box(to), opacity: .2 }], { duration: 480, easing: EASE }).finished.catch(() => {}).then(() => ghost.remove());
+    const r = img.getBoundingClientRect();
+    anim(img, [{ transform: `translate(${from.left + from.width / 2 - r.left - r.width / 2}px,${from.top + from.height / 2 - r.top - r.height / 2}px) scale(1.7)` }, { transform: 'none' }], { duration: 600 });
+  };
+}
+
+/* 5. Sliding tab highlight. */
+function moveInk(id) {
+  const t = $('#tab-' + id), ink = $('.ink');
+  if (!ink || !t.offsetWidth) return;
+  ink.style.width = t.offsetWidth + 'px';
+  ink.style.transform = `translateX(${t.offsetLeft}px)`;
+}
+
+/* 16 and 17. Loading: planets drop into orbit over a skeleton of the report. */
+const skeletonHtml = () => `<div class="skeleton grid" aria-hidden="true"><div class="card c4"><div class="sk round"></div></div><div class="card c4"><div class="sk tall"></div></div><div class="card c4">${'<div class="sk line"></div>'.repeat(5)}</div></div>`;
+const assemblyHtml = () => '<div class="assembly" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><b>0</b></div>';
+function dropPlanets(repos) {
+  const box = $('.assembly');
+  if (!box) return;
+  const have = $$('span', box).length;
+  repos.slice(0, Math.max(0, 36 - have)).forEach((r, k) => {
+    const i = have + k, ring = [34, 54, 74][i % 3], a = i * 2.4;
+    const dot = document.createElement('span');
+    dot.style.left = `calc(50% + ${(Math.cos(a) * ring).toFixed(1)}px)`;
+    dot.style.top = `calc(50% + ${(Math.sin(a) * ring).toFixed(1)}px)`;
+    dot.style.animationDelay = (k * 22) + 'ms';
+    if (r.stargazers_count) dot.classList.add('hot');
+    box.append(dot);
+  });
+  const b = $('b', box);
+  b.textContent = Number(b.textContent) + repos.length;
+}
+
+/* 6 and 21. Planet tooltip, and a repo card that grows into its details. */
+function openRepo(name, source) {
+  const r = state && state.repos.find(x => x.name === name);
+  if (!r) return;
+  const dlg = $('#repo-dlg'), h = health(r);
+  dlg.innerHTML = `<h3>${esc(r.name)}${r.archived ? ' <span class="pill">archived</span>' : ''}</h3>
+    <p class="muted">${esc(r.description || 'No description yet.')}</p>
+    <div class="facts"><span><b>${r.stargazers_count}</b>stars</span><span><b>${r.forks_count}</b>forks</span><span><b>${h.grade}</b>health</span></div>
+    <p class="small">${r.language ? esc(r.language) + ' · ' : ''}last push ${niceDay(dayOf(r.pushed_at))}</p>
+    ${(r.topics || []).length ? `<p>${r.topics.map(t => `<span class="pill">${esc(t)}</span>`).join(' ')}</p>` : ''}
+    <p class="small">${h.miss.length ? 'Add: ' + h.miss.join(', ') : 'Nothing missing.'}</p>
+    <div class="row"><a class="btn link" href="${esc(safeUrl(r.html_url))}" target="_blank" rel="noopener">Open on GitHub</a><button type="button" class="btn ghost" id="repo-close">Close</button></div>`;
+  dlg.showModal();
+  $('#repo-close').onclick = () => dlg.close();
+  const a = source && source.getBoundingClientRect(), b = dlg.getBoundingClientRect();
+  if (a && a.width) anim(dlg, [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${Math.max(.1, Math.min(1, a.width / b.width))},${Math.max(.1, Math.min(1, a.height / b.height))})`, opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 320 });
+}
+function wireRepos(el) {
+  const tip = $('#tip');
+  el.addEventListener('click', e => {
+    const hit = e.target.closest('[data-repo]');
+    if (!hit || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    tip.hidden = true;
+    openRepo(hit.dataset.repo, hit);
+  });
+  const sky = $('.sky', el);
+  const show = e => {
+    const p = e.target.closest('.planet');
+    if (!p) { tip.hidden = true; return; }
+    const r = $('circle:nth-of-type(2)', p).getBoundingClientRect();
+    tip.textContent = `${p.dataset.repo} · ${plural(Number(p.dataset.stars), 'star')}`;
+    tip.hidden = false;
+    tip.style.left = Math.max(70, Math.min(innerWidth - 70, r.left + r.width / 2)) + 'px';
+    tip.style.top = (r.top - 8) + 'px';
+  };
+  sky.addEventListener('pointerover', show);
+  sky.addEventListener('focusin', show);
+  sky.addEventListener('pointerleave', () => { tip.hidden = true; });
+  sky.addEventListener('focusout', () => { tip.hidden = true; });
+}
+
+/* 19. Language ring: segments sweep in; pointing at one lights its repos. */
+const LANG_COLORS = ['#8a7dff', '#4fd8ff', '#4ade9a', '#ffbe55', '#ff7a8a', '#c39bff'];
+function langHtml(top, total) {
+  if (!top.length) return '<p class="muted">No language data.</p>';
+  let at = 0;
+  const arcs = top.map(([l, n], i) => {
+    const share = n / total * 100;
+    const arc = `<circle data-lang-pick="${esc(l)}" cx="60" cy="60" r="46" pathLength="100" stroke="${LANG_COLORS[i]}" stroke-dasharray="${Math.max(.5, share - .8)} 100" stroke-dashoffset="${-at}" style="animation-delay:${i * .12}s"/>`;
+    at += share;
+    return arc;
+  }).join('');
+  return `<div class="langs"><svg class="donut" viewBox="0 0 120 120" aria-hidden="true">${arcs}</svg>
+    <div>${top.map(([l, n], i) => `<button type="button" class="lang" data-lang-pick="${esc(l)}" aria-pressed="false"><i class="dot" style="background:${LANG_COLORS[i]}"></i>${esc(l)}<span class="muted">${plural(n, 'repo')}</span></button>`).join('')}</div></div>`;
+}
+function wireLangs(el) {
+  let pinned = '';
+  const light = lang => {
+    el.classList.toggle('picking', !!lang);
+    $$('[data-lang]', el).forEach(x => x.classList.toggle('lit', x.dataset.lang === lang));
+    $$('[data-lang-pick]', el).forEach(x => x.classList.toggle('lit', x.dataset.langPick === lang));
+  };
+  $$('[data-lang-pick]', el).forEach(x => {
+    x.onpointerenter = () => light(x.dataset.langPick);
+    x.onpointerleave = () => light(pinned);
+    x.onfocus = () => light(x.dataset.langPick);
+    x.onblur = () => light(pinned);
+    x.onclick = () => {
+      pinned = pinned === x.dataset.langPick ? '' : x.dataset.langPick;
+      $$('button.lang', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.langPick === pinned));
+      light(pinned);
+    };
+  });
+  return () => light(pinned);
+}
+
+/* 20. Rows glide to their new places after a sort or filter. */
+function glide(box, redraw) {
+  const old = new Map($$('[data-repo]', box).map(x => [x.dataset.repo, x.getBoundingClientRect().top - box.getBoundingClientRect().top]));
+  redraw();
+  if (!old.size) return;
+  $$('[data-repo]', box).forEach(x => {
+    const now = x.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    if (!old.has(x.dataset.repo)) anim(x, [{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'none' }]);
+    else if (old.get(x.dataset.repo) !== now) anim(x, [{ transform: `translateY(${old.get(x.dataset.repo) - now}px)` }, { transform: 'none' }], { duration: 420 });
+  });
+}
+
+/* 7. Compare: two radars overlap, then each area's winner lights up in turn. */
+function faceOff(mine, theirs) {
+  const grid = [35, 70, 105].map(r => `<polygon class="g" points="${AREAS.map((_, i) => radarPoint(i, r).join(',')).join(' ')}"/>`).join('');
+  const labels = AREAS.map(([, l], i) => { const [x, y] = radarPoint(i, 128); return `<text x="${x}" y="${y + 4}" text-anchor="middle">${l}</text>`; }).join('');
+  return `<svg class="radar duel" viewBox="0 0 340 300" aria-hidden="true">${grid}<g class="from-left"><polygon class="me" points="${radarPoints(mine)}"/></g><g class="from-right"><polygon class="them" points="${radarPoints(theirs)}"/></g>${labels}</svg>`;
+}
+
+/* 11. Live sample: types a name, scans, reveals. Pauses off screen, on hover, or on request. */
+const DEMOS = [
+  ['asha-dev', 'Strong, but hard to find', [17, 14, 16, 17, 8], [20, 16, 17, 20, 9]],
+  ['ravi-codes', 'Promising, but repos need context', [14, 9, 15, 8, 9], [20, 10, 17, 19, 10]],
+  ['meera-ops', 'Excellent. Next: little public collaboration', [20, 22, 18, 18, 9], [20, 22, 19, 20, 9]]
+];
+function paintSample([, text, a, t]) {
+  const obj = v => Object.fromEntries(AREAS.map(([k], i) => [k, v[i]]));
+  const total = a.reduce((x, y) => x + y, 0);
+  $('#sample').innerHTML = `
+    <div class="card c4 score-card">${ringSvg()}<div class="verdict">${text}</div></div>
+    <div class="card c4">${radarSvg(obj(a), obj(t))}</div>
+    <div class="card c4">${barsHtml(obj(a))}</div>
+    <div class="card c12"><h3>Your fastest points</h3>${[['Tag 5 repos with topics', '5 min'], ['Describe 3 repos', '10 min'], ['Add a profile README', '15 min']].map(([x, e]) => `<div class="fix" style="cursor:default"><span class="body">${x}</span><span class="pill">${e}</span></div>`).join('')}</div>`;
+  runRing($('#sample'), total);
+}
+function demoLoop() {
+  const btn = $('#demo-pause'), label = $('#demo-label'), win = $('.window');
+  if (calm) { btn.hidden = true; return; }
+  let paused = false, hover = false, seen = true, i = 0;
+  btn.onclick = () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-pressed', paused); };
+  win.onpointerenter = e => { if (e.pointerType === 'mouse') hover = true; };
+  win.onpointerleave = () => { hover = false; };
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(win);
+  const idle = () => paused || hover || !seen || document.hidden || $('#landing').hidden;
+  (async function loop() {
+    await wait(5000);
+    for (;;) {
+      while (idle()) await wait(400);
+      i = (i + 1) % DEMOS.length;
+      const name = DEMOS[i][0];
+      $('#sample').classList.add('scanning');
+      for (let n = 1; n <= name.length; n++) { label.textContent = 'Sample · $ analyze ' + name.slice(0, n); await wait(70); }
+      await wait(600);
+      $('#sample').style.minHeight = $('#sample').offsetHeight + 'px';
+      paintSample(DEMOS[i]);
+      $('#sample').classList.remove('scanning');
+      label.textContent = 'Sample report · ' + name;
+      await wait(4500);
+    }
+  })();
+}
+/* 12. A line draws through the three steps as you scroll. */
+function scrollSteps() {
+  const box = $('#steps-grid'), cards = $$('.card', box);
+  if (calm) { box.style.setProperty('--p', 1); cards.forEach(c => c.classList.add('lit')); return; }
+  const update = () => {
+    const r = box.getBoundingClientRect();
+    if (!r.height) return;
+    const p = Math.min(1, Math.max(0, (innerHeight * .92 - r.top) / (innerHeight * .45)));
+    box.style.setProperty('--p', p);
+    cards.forEach((c, i) => c.classList.toggle('lit', p > i / cards.length + .05));
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+}
+/* 13. The headline word slides through once, then rests. */
+function slideWord() {
+  const el = $('#word'), words = ['maintainers', 'hiring teams', 'recruiters'];
+  if (calm) return;
+  words.forEach((w, i) => setTimeout(() => {
+    el.textContent = w;
+    anim(el, [{ opacity: 0, transform: 'translateY(.7em)' }, { opacity: 1, transform: 'none' }], { duration: 380 });
+  }, 1500 * (i + 1)));
+}
+/* 14 and 15. Spotlight on feature tiles; their pictures play on hover. */
+function liveTiles() {
+  const md = $('.mini-md'), full = md.textContent;
+  let typing = 0;
+  $$('.tile').forEach(t => {
+    t.onpointermove = e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', e.clientX - r.left + 'px'); t.style.setProperty('--my', e.clientY - r.top + 'px'); };
+    t.onpointerenter = async () => {
+      if (calm) return;
+      t.classList.add('play');
+      if (!t.contains(md)) return;
+      const mine = ++typing;
+      md.style.minHeight = md.offsetHeight + 'px';
+      for (let n = 0; n <= full.length; n += 2) { if (mine !== typing) return; md.textContent = full.slice(0, n); await wait(16); }
+      md.textContent = full;
+    };
+    t.onpointerleave = () => { t.classList.remove('play'); if (t.contains(md)) { typing++; md.textContent = full; } };
+  });
+}
+/* 23. The new theme spreads out from the toggle. */
+function wipeTheme(apply, btn) {
+  if (calm || !document.startViewTransition) { apply(); return; }
+  const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const root = document.documentElement;
+  root.classList.add('wiping');
+  const vt = document.startViewTransition(apply);
+  vt.ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 550, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  vt.finished.finally(() => root.classList.remove('wiping'));
+}
+function initMotion() {
+  $('#pill').onclick = goSearch;
+  demoLoop();
+  scrollSteps();
+  slideWord();
+  liveTiles();
+  addEventListener('resize', () => { const t = $('[role=tab][aria-selected=true]'); if (t) moveInk(t.id.slice(4)); });
+}
 init();
+initMotion();
 </script>
 </body>
 </html>

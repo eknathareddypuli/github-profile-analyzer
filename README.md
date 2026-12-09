@@ -14,6 +14,7 @@ What does your GitHub say about you? A score out of 100 and the fixes that raise
 - **Share:** score card PNG, score badge, compare two users, roast or toast
 - **Export and history:** PDF, JSON, score history saved in the browser
 - **Quick actions:** Ctrl / ⌘ K
+- **Motion:** live sample, score breakdown, fix payoff, repo details and more. Turned off for visitors who prefer reduced motion
 
 ## Scoring (100 points)
 | Area | Points | Based on |
